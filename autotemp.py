@@ -383,7 +383,12 @@ class AutoTemp:
                     run_text = self.run(prompt, temperature_string, top_p, advanced=advanced, rounds=rounds)
                     best_output = self._extract_best_output_from_run(run_text)
                     # We do not have direct overall score; compute via judges again for consistency
-                    score_detail = self.evaluate_output(best_output, temperature=float(self.default_temp or 0.7), top_p=float(top_p))
+                    score_detail = self.evaluate_output(
+                        prompt,
+                        best_output,
+                        temperature=float(self.default_temp or 0.7),
+                        top_p=float(top_p),
+                    )
                     per_item_scores.append(float(score_detail.get("overall", 0.0)))
                     if reference:
                         met = self._compute_external_metrics(best_output, reference)
